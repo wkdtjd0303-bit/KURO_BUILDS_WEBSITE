@@ -154,8 +154,7 @@
       empty.className = 'empty-state';
       empty.innerHTML =
         '<h2>NO ACTIVE MISSIONS</h2>' +
-        '<p>표시할 프로젝트가 없습니다. 관리자 페이지에서 새 프로젝트를 추가해 주세요.</p>' +
-        '<a class="btn-outline" href="./admin.html">GO TO ADMIN</a>';
+        '<p>현재 공개된 프로젝트가 없습니다.</p>';
       listContainer.appendChild(empty);
     } else {
       filtered.forEach(function (proj) {
