@@ -55,15 +55,22 @@
         <button id="drawerCloseBtn" class="btn-outline btn-sm" type="button">CLOSE</button>
       </div>
 
+      <img id="drawerCover" class="drawer-cover is-hidden" alt="프로젝트 커버 이미지">
       <p id="drawerSummary" class="mission-summary"></p>
+      <p id="drawerDescription" style="font-size: 14px; color: var(--text-secondary);"></p>
+
+      <div id="drawerSpecs" class="drawer-specs"></div>
+      <div id="drawerTags" class="tag-row"></div>
 
       <div class="drawer-meta">
         <div><strong>CATEGORY:</strong> <span id="drawerCategory"></span></div>
+        <div><strong>STATUS:</strong> <span id="drawerStatus"></span></div>
         <div><strong>URL:</strong> <span id="drawerUrlText"></span></div>
       </div>
 
       <div class="mission-actions">
         <a id="drawerExternalLink" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">OPEN LINK</a>
+        <a id="drawerRepoLink" class="btn-outline is-hidden" href="#" target="_blank" rel="noopener noreferrer">REPOSITORY</a>
       </div>
     </aside>
   </div>

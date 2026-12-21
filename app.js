@@ -43,9 +43,14 @@
     section.setAttribute('data-project-id', project.id);
 
     var safeUrl = escapeHtml(project.url || '#');
+    var ctaText = escapeHtml(project.ctaLabel || 'LAUNCH');
+    var backdropInner = project.coverImage
+      ? '<img class="mission-cover-img" src="' + escapeHtml(project.coverImage) + '" alt="' + escapeHtml(project.title) + '"><div class="mission-cover-scrim"></div>'
+      : buildGridSvg();
+
     section.innerHTML =
       '<div class="mission-backdrop">' +
-      buildGridSvg() +
+      backdropInner +
       '</div>' +
       '<div class="mission-content">' +
       '<span class="mission-kicker">' + escapeHtml(project.missionCode) + ' · ' + escapeHtml(project.category) + '</span>' +
@@ -53,7 +58,7 @@
       '<p class="mission-summary">' + escapeHtml(project.summary) + '</p>' +
       '<div class="mission-actions">' +
       '<button class="btn-outline js-explore-btn" type="button" data-project-id="' + escapeHtml(project.id) + '">EXPLORE</button>' +
-      (project.url ? '<a class="btn-outline" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">LAUNCH</a>' : '') +
+      (project.url ? '<a class="btn-outline" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">' + ctaText + '</a>' : '') +
       '</div>' +
       '</div>';
 
@@ -72,16 +77,60 @@
     $('drawerCode').textContent = target.missionCode || 'MISSION';
     $('drawerTitle').textContent = target.title || '';
     $('drawerSummary').textContent = target.summary || '';
+    $('drawerDescription').textContent = target.description || '';
+    $('drawerDescription').classList.toggle('is-hidden', !target.description);
     $('drawerCategory').textContent = target.category || 'GENERAL';
+    $('drawerStatus').textContent = target.status || 'ACTIVE';
     $('drawerUrlText').textContent = target.url || '-';
+
+    var coverEl = $('drawerCover');
+    if (target.coverImage) {
+      coverEl.src = target.coverImage;
+      coverEl.classList.remove('is-hidden');
+    } else {
+      coverEl.removeAttribute('src');
+      coverEl.classList.add('is-hidden');
+    }
+
+    var specsEl = $('drawerSpecs');
+    specsEl.innerHTML = '';
+    (target.metrics || []).forEach(function (m) {
+      var cell = document.createElement('div');
+      cell.className = 'spec-cell';
+      cell.innerHTML =
+        '<span class="spec-label">' + escapeHtml(m.label) + '</span>' +
+        '<span class="spec-value">' + escapeHtml(m.value) + '</span>';
+      specsEl.appendChild(cell);
+    });
+    specsEl.classList.toggle('is-hidden', !(target.metrics && target.metrics.length));
+
+    var tagsEl = $('drawerTags');
+    tagsEl.innerHTML = '';
+    (target.tags || []).forEach(function (t) {
+      var chip = document.createElement('span');
+      chip.className = 'tag-chip';
+      chip.textContent = t;
+      tagsEl.appendChild(chip);
+    });
+    tagsEl.classList.toggle('is-hidden', !(target.tags && target.tags.length));
 
     var extLink = $('drawerExternalLink');
     if (target.url) {
       extLink.href = target.url;
+      extLink.textContent = target.ctaLabel || 'OPEN LINK';
       extLink.classList.remove('is-hidden');
     } else {
       extLink.href = '#';
       extLink.classList.add('is-hidden');
+    }
+
+    var repoLink = $('drawerRepoLink');
+    if (target.repoUrl) {
+      repoLink.href = target.repoUrl;
+      repoLink.classList.remove('is-hidden');
+    } else {
+      repoLink.href = '#';
+      repoLink.classList.add('is-hidden');
     }
 
     $('detailOverlay').classList.add('is-open');
