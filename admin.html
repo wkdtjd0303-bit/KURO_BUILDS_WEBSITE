@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KURO BUILDS · ADMIN</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./admin.js"></script>
+</head>
+<body data-state="locked">
+  <header class="site-header">
+    <a class="brand-link" href="./index.html" aria-label="KURO BUILDS Home">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 19L19 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+        <path d="M4 5V19H18" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45"/>
+        <circle cx="19" cy="4" r="2" fill="currentColor"/>
+      </svg>
+      <span>KURO BUILDS</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Admin Navigation">
+      <a class="nav-link" href="./index.html">SHOWCASE</a>
+      <a class="nav-link is-active" href="./admin.html">ADMIN</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn-outline btn-sm" href="./index.html">VIEW SITE</a>
+      <button id="adminHelpBtn" class="btn-icon" type="button" aria-label="도움말" aria-expanded="false">?</button>
+    </div>
+  </header>
+
+  <div id="adminHelpPopover" class="help-popover" role="dialog" aria-label="관리자 안내">
+    <h3>ADMIN ACCESS</h3>
+    <p>초기 비밀번호는 <strong>kuro2026</strong>입니다. 로그인 후 비밀번호를 변경할 수 있습니다.</p>
+    <p>변경된 프로젝트 데이터는 브라우저 <code>localStorage</code>에 즉시 저장되어 메인 쇼케이스에 반영됩니다.</p>
+    <button id="adminHelpCloseBtn" class="btn-outline btn-sm" type="button">닫기</button>
+  </div>
+
+  <main class="admin-shell">
+    <!-- Login View -->
+    <section id="loginSection" class="auth-card">
+      <h1>ADMIN LOGIN</h1>
+      <form id="loginForm" class="field-group" style="gap: 14px;">
+        <div class="field-group">
+          <label for="adminPassword">PASSWORD</label>
+          <input id="adminPassword" class="field-input" type="password" autocomplete="current-password" placeholder="관리자 비밀번호 입력" required>
+        </div>
+        <button id="loginSubmitBtn" class="btn-outline" type="submit">ENTER CONSOLE</button>
+        <div id="loginFeedback" class="feedback-msg" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Authenticated Console View -->
+    <section id="consoleSection" class="is-hidden">
+      <div class="admin-toolbar">
+        <div>
+          <div class="mission-kicker">MISSION CONTROL</div>
+          <h1 style="font-size: 26px; letter-spacing: 0.08em; text-transform: uppercase;">PROJECT CONSOLE</h1>
+        </div>
+        <div class="header-actions">
+          <button id="resetDefaultsBtn" class="btn-outline btn-sm" type="button">RESET DEFAULTS</button>
+          <button id="logoutBtn" class="btn-outline btn-sm" type="button">LOGOUT</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Left: Create / Edit Form -->
+        <div class="admin-panel">
+          <h2 id="formHeading">NEW PROJECT</h2>
+          <form id="projectForm" class="field-group" style="gap: 12px;">
+            <input id="editProjectId" type="hidden" value="">
+
+            <div class="field-group">
+              <label for="projMissionCode">MISSION CODE</label>
+              <input id="projMissionCode" class="field-input" type="text" placeholder="예: MISSION 04" required>
+            </div>
+
+            <div class="field-group">
+              <label for="projTitle">TITLE</label>
+              <input id="projTitle" class="field-input" type="text" placeholder="예: KURO VISION AI" required>
+            </div>
+
+            <div class="field-group">
+              <label for="projCategory">CATEGORY</label>
+              <input id="projCategory" class="field-input" type="text" placeholder="예: WEB, AUTOMATION, INFRA" required>
+            </div>
+
+            <div class="field-group">
+              <label for="projSummary">SUMMARY</label>
+              <textarea id="projSummary" class="field-textarea" placeholder="한 줄 프로젝트 설명" required></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="projUrl">PROJECT URL</label>
+              <input id="projUrl" class="field-input" type="url" placeholder="https://github.com/...">
+            </div>
+
+            <div class="field-group">
+              <label for="projTheme">BACKDROP THEME</label>
+              <select id="projTheme" class="field-select">
+                <option value="orbital">ORBITAL (DEEP BLUE)</option>
+                <option value="horizon">HORIZON (SLATE)</option>
+                <option value="telemetry">TELEMETRY (EMERALD)</option>
+              </select>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="projFeatured" type="checkbox">
+              <span>메인 히어로(Hero) 섹션으로 고정</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input id="projVisible" type="checkbox" checked>
+              <span>쇼케이스에 표시</span>
+            </label>
+
+            <div class="mission-actions">
+              <button id="saveProjectBtn" class="btn-outline" type="submit">SAVE PROJECT</button>
+              <button id="cancelEditBtn" class="btn-outline btn-sm is-hidden" type="button">CANCEL</button>
+            </div>
+            <div id="formFeedback" class="feedback-msg"></div>
+          </form>
+
+          <h2 style="margin-top: 12px;">SECURITY</h2>
+          <form id="passwordForm" class="field-group" style="gap: 10px;">
+            <div class="field-group">
+              <label for="currentPassInput">CURRENT PASSWORD</label>
+              <input id="currentPassInput" class="field-input" type="password" required>
+            </div>
+            <div class="field-group">
+              <label for="newPassInput">NEW PASSWORD (4자 이상)</label>
+              <input id="newPassInput" class="field-input" type="password" minlength="4" required>
+            </div>
+            <button class="btn-outline btn-sm" type="submit">UPDATE PASSWORD</button>
+            <div id="passFeedback" class="feedback-msg"></div>
+          </form>
+        </div>
+
+        <!-- Right: Project List -->
+        <div class="admin-panel">
+          <h2>REGISTERED PROJECTS (<span id="adminProjectCount">0</span>)</h2>
+          <div id="adminProjectList" class="project-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
