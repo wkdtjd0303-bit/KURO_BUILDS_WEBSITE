@@ -3,6 +3,7 @@
   'use strict';
 
   var STORAGE_KEY = 'kuro_builds_projects_v1';
+  var SITE_INFO_KEY = 'kuro_builds_site_info_v1';
   var AUTH_SESSION_KEY = 'kuro_builds_admin_session_v1';
   var PASS_HASH_KEY = 'kuro_builds_admin_pass_v1';
   var DEFAULT_PASS = 'kuro2026';
@@ -199,13 +200,71 @@
     }
   }
 
+  var DEFAULT_SITE_INFO = {
+    orgName: 'KURO BUILDS',
+    headline: 'AUTONOMOUS ENGINEERING & WEB SYSTEMS',
+    about: '실제 동작하는 소프트웨어, 자동화 엔진, 웹 프로덕트를 설계하고 구축하는 엔지니어링 스튜디오입니다.',
+    email: 'wkdtjd0303-bit@users.noreply.github.com',
+    githubUrl: 'https://github.com/wkdtjd0303-bit',
+    location: 'SEOUL, SOUTH KOREA',
+    availability: 'OPEN FOR COLLABORATION',
+    contactNote: '프로젝트 협업 및 기술 문의는 이메일 또는 GitHub를 통해 연락해 주세요.'
+  };
+
+  function normalizeSiteInfo(info) {
+    var src = info || {};
+    return {
+      orgName: String(src.orgName || DEFAULT_SITE_INFO.orgName),
+      headline: String(src.headline || DEFAULT_SITE_INFO.headline),
+      about: String(src.about || DEFAULT_SITE_INFO.about),
+      email: String(src.email || DEFAULT_SITE_INFO.email),
+      githubUrl: String(src.githubUrl || DEFAULT_SITE_INFO.githubUrl),
+      location: String(src.location || DEFAULT_SITE_INFO.location),
+      availability: String(src.availability || DEFAULT_SITE_INFO.availability),
+      contactNote: String(src.contactNote || DEFAULT_SITE_INFO.contactNote)
+    };
+  }
+
+  function loadSiteInfo() {
+    try {
+      var raw = global.localStorage.getItem(SITE_INFO_KEY);
+      if (!raw) {
+        var initial = normalizeSiteInfo(DEFAULT_SITE_INFO);
+        saveSiteInfo(initial);
+        return initial;
+      }
+      return normalizeSiteInfo(JSON.parse(raw));
+    } catch (err) {
+      return normalizeSiteInfo(DEFAULT_SITE_INFO);
+    }
+  }
+
+  function saveSiteInfo(info) {
+    try {
+      global.localStorage.setItem(SITE_INFO_KEY, JSON.stringify(normalizeSiteInfo(info)));
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: '사이트 정보 저장에 실패했습니다.' };
+    }
+  }
+
+  function resetSiteInfo() {
+    var defaults = normalizeSiteInfo(DEFAULT_SITE_INFO);
+    saveSiteInfo(defaults);
+    return defaults;
+  }
+
   global.KuroStore = {
     STORAGE_KEY: STORAGE_KEY,
+    SITE_INFO_KEY: SITE_INFO_KEY,
     DEFAULT_PASS: DEFAULT_PASS,
     normalizeProject: normalizeProject,
     loadProjects: loadProjects,
     saveProjects: saveProjects,
     resetProjects: resetProjects,
+    loadSiteInfo: loadSiteInfo,
+    saveSiteInfo: saveSiteInfo,
+    resetSiteInfo: resetSiteInfo,
     authenticateAdmin: authenticateAdmin,
     isAdminLoggedIn: isAdminLoggedIn,
     logoutAdmin: logoutAdmin,

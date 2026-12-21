@@ -21,6 +21,8 @@
 
     <nav class="header-nav" aria-label="Primary Navigation">
       <a class="nav-link is-active" href="#missions">MISSIONS</a>
+      <a class="nav-link" href="#info">INFO</a>
+      <a class="nav-link" href="#contact">CONTACT</a>
     </nav>
 
     <div class="header-actions">
@@ -43,6 +45,57 @@
     </div>
 
     <div id="missionList"></div>
+
+    <section id="info" class="info-contact-band" aria-label="Information and Contact">
+      <div class="info-contact-grid">
+        <div class="info-block">
+          <span class="mission-kicker">INFORMATION</span>
+          <h2 id="infoHeadline" class="info-block-title"></h2>
+          <p id="infoAbout" class="mission-summary"></p>
+
+          <div class="info-facts">
+            <div class="spec-cell">
+              <span class="spec-label">LOCATION</span>
+              <span id="infoLocation" class="spec-value"></span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">STATUS</span>
+              <span id="infoAvailability" class="spec-value"></span>
+            </div>
+          </div>
+
+          <div class="mission-actions">
+            <a id="infoGithubLink" class="btn-outline btn-sm" href="#" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            <a id="infoMailLink" class="btn-outline btn-sm" href="#">EMAIL</a>
+            <button id="copyEmailBtn" class="btn-outline btn-sm" type="button">COPY EMAIL</button>
+          </div>
+          <div id="copyFeedback" class="feedback-msg"></div>
+        </div>
+
+        <div id="contact" class="contact-card">
+          <span class="mission-kicker">CONTACT</span>
+          <h2 style="font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase;">DIRECT INQUIRY</h2>
+          <p id="contactNote" style="font-size: 13px; color: var(--text-secondary);"></p>
+
+          <form id="contactForm" class="field-group" style="gap: 10px;">
+            <div class="field-group">
+              <label for="contactName">NAME</label>
+              <input id="contactName" class="field-input" type="text" placeholder="이름 또는 소속" required>
+            </div>
+            <div class="field-group">
+              <label for="contactReplyEmail">YOUR EMAIL</label>
+              <input id="contactReplyEmail" class="field-input" type="email" placeholder="reply@example.com" required>
+            </div>
+            <div class="field-group">
+              <label for="contactMessage">MESSAGE</label>
+              <textarea id="contactMessage" class="field-textarea" placeholder="프로젝트 문의 내용을 입력해 주세요" required></textarea>
+            </div>
+            <button id="contactSubmitBtn" class="btn-outline" type="submit">SEND INQUIRY</button>
+            <div id="contactFeedback" class="feedback-msg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="detailOverlay" class="backdrop-overlay" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
@@ -76,9 +129,11 @@
   </div>
 
   <footer class="site-footer">
-    <span>KURO BUILDS © 2026</span>
+    <span id="footerOrgName">KURO BUILDS © 2026</span>
     <div class="footer-links">
-      <a href="#missions">TOP</a>
+      <a href="#missions">MISSIONS</a>
+      <a href="#info">INFO</a>
+      <a href="#contact">CONTACT</a>
     </div>
   </footer>
 </body>

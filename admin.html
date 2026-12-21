@@ -236,6 +236,58 @@
             </div>
             <div id="adminProjectList" class="project-list"></div>
           </div>
+
+          <div class="admin-panel">
+            <h2>SITE INFORMATION &amp; CONTACT</h2>
+            <form id="siteInfoForm" class="field-group" style="gap: 12px;">
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="infoOrgNameInput">ORGANIZATION NAME</label>
+                  <input id="infoOrgNameInput" class="field-input" type="text" required>
+                </div>
+                <div class="field-group">
+                  <label for="infoLocationInput">LOCATION</label>
+                  <input id="infoLocationInput" class="field-input" type="text">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="infoHeadlineInput">HEADLINE</label>
+                <input id="infoHeadlineInput" class="field-input" type="text" required>
+              </div>
+
+              <div class="field-group">
+                <label for="infoAboutInput">ABOUT</label>
+                <textarea id="infoAboutInput" class="field-textarea" required></textarea>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="infoEmailInput">CONTACT EMAIL</label>
+                  <input id="infoEmailInput" class="field-input" type="email" required>
+                </div>
+                <div class="field-group">
+                  <label for="infoAvailabilityInput">AVAILABILITY STATUS</label>
+                  <input id="infoAvailabilityInput" class="field-input" type="text">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="infoGithubInput">GITHUB URL</label>
+                <input id="infoGithubInput" class="field-input" type="url">
+              </div>
+
+              <div class="field-group">
+                <label for="infoContactNoteInput">CONTACT NOTE</label>
+                <input id="infoContactNoteInput" class="field-input" type="text">
+              </div>
+
+              <div class="mission-actions">
+                <button class="btn-outline btn-sm" type="submit">SAVE SITE INFO</button>
+              </div>
+              <div id="siteInfoFeedback" class="feedback-msg"></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>

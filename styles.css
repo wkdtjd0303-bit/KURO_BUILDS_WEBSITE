@@ -334,6 +334,51 @@ button {
   margin-bottom: 24px;
 }
 
+/* Information & Contact Sections */
+.info-contact-band {
+  padding: clamp(56px, 8vh, 96px) clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #05070b 0%, #000000 100%);
+}
+
+.info-contact-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-block-title {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.info-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.contact-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 /* Footer */
 .site-footer {
   padding: 36px clamp(20px, 4vw, 56px);

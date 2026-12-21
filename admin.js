@@ -103,8 +103,21 @@
     $('consoleSection').classList.toggle('is-hidden', !loggedIn);
     if (loggedIn) {
       renderProjectList();
+      loadSiteInfoForm();
       updateLivePreview();
     }
+  }
+
+  function loadSiteInfoForm() {
+    var info = window.KuroStore.loadSiteInfo();
+    $('infoOrgNameInput').value = info.orgName || '';
+    $('infoLocationInput').value = info.location || '';
+    $('infoHeadlineInput').value = info.headline || '';
+    $('infoAboutInput').value = info.about || '';
+    $('infoEmailInput').value = info.email || '';
+    $('infoAvailabilityInput').value = info.availability || '';
+    $('infoGithubInput').value = info.githubUrl || '';
+    $('infoContactNoteInput').value = info.contactNote || '';
   }
 
   function resetProjectForm() {
@@ -492,6 +505,25 @@
         setFeedback($('passFeedback'), '비밀번호가 변경되었습니다.', false);
       } else {
         setFeedback($('passFeedback'), result.error, true);
+      }
+    });
+
+    $('siteInfoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var res = window.KuroStore.saveSiteInfo({
+        orgName: $('infoOrgNameInput').value.trim(),
+        location: $('infoLocationInput').value.trim(),
+        headline: $('infoHeadlineInput').value.trim(),
+        about: $('infoAboutInput').value.trim(),
+        email: $('infoEmailInput').value.trim(),
+        availability: $('infoAvailabilityInput').value.trim(),
+        githubUrl: $('infoGithubInput').value.trim(),
+        contactNote: $('infoContactNoteInput').value.trim()
+      });
+      if (res.ok) {
+        setFeedback($('siteInfoFeedback'), '사이트 정보 및 연락처가 저장되었습니다.', false);
+      } else {
+        setFeedback($('siteInfoFeedback'), res.error, true);
       }
     });
 

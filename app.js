@@ -218,6 +218,34 @@
     });
   }
 
+  function renderSiteInfo() {
+    var info = window.KuroStore.loadSiteInfo();
+    $('infoHeadline').textContent = info.headline;
+    $('infoAbout').textContent = info.about;
+    $('infoLocation').textContent = info.location;
+    $('infoAvailability').textContent = info.availability;
+    $('contactNote').textContent = info.contactNote;
+    $('footerOrgName').textContent = info.orgName + ' © 2026';
+
+    var gh = $('infoGithubLink');
+    if (info.githubUrl) {
+      gh.href = info.githubUrl;
+      gh.classList.remove('is-hidden');
+    } else {
+      gh.classList.add('is-hidden');
+    }
+
+    var mail = $('infoMailLink');
+    if (info.email) {
+      mail.href = 'mailto:' + info.email;
+      mail.classList.remove('is-hidden');
+      $('copyEmailBtn').classList.remove('is-hidden');
+    } else {
+      mail.classList.add('is-hidden');
+      $('copyEmailBtn').classList.add('is-hidden');
+    }
+  }
+
   function toggleHelpPopover(forceState) {
     var pop = $('helpPopover');
     var btn = $('helpToggleBtn');
@@ -229,6 +257,42 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     renderShowcase();
+    renderSiteInfo();
+
+    $('copyEmailBtn').addEventListener('click', function () {
+      var info = window.KuroStore.loadSiteInfo();
+      var feedback = $('copyFeedback');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(info.email).then(function () {
+          feedback.textContent = '이메일 주소가 복사되었습니다: ' + info.email;
+          feedback.className = 'feedback-msg is-success';
+        }).catch(function () {
+          feedback.textContent = '이메일: ' + info.email;
+          feedback.className = 'feedback-msg is-success';
+        });
+      } else {
+        feedback.textContent = '이메일: ' + info.email;
+        feedback.className = 'feedback-msg is-success';
+      }
+    });
+
+    $('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var info = window.KuroStore.loadSiteInfo();
+      var name = $('contactName').value.trim();
+      var replyEmail = $('contactReplyEmail').value.trim();
+      var msg = $('contactMessage').value.trim();
+      var feedback = $('contactFeedback');
+
+      var subject = encodeURIComponent('[' + info.orgName + '] Inquiry from ' + name);
+      var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + replyEmail + '\n\n' + msg);
+      if (info.email) {
+        window.location.href = 'mailto:' + info.email + '?subject=' + subject + '&body=' + body;
+      }
+      feedback.textContent = '메일 작성 창을 열었습니다. (수신: ' + (info.email || '-') + ')';
+      feedback.className = 'feedback-msg is-success';
+      document.body.dataset.lastAction = 'inquiry-prepared';
+    });
 
     $('helpToggleBtn').addEventListener('click', function () {
       toggleHelpPopover();
